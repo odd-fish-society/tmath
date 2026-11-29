@@ -55,20 +55,40 @@ where the compiler can check them:
 C++20, glm, and for the suite hamr's C++ test library. Linux is what is
 checked today; nothing in tmath is Linux-specific.
 
+With [Kiln](https://github.com/odd-fish-society/kiln) 0.4 or later:
+
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-build/tmath_tests
+kiln build tmath_tests
+.kiln/out/linux-release/bin/tmath_tests
 ```
 
-glm and hamr are fetched at the commits `CMakeLists.txt` pins;
-`-DTMATH_GLM_DIR=<dir>` and `-DTMATH_HAMR_DIR=<dir>` use local checkouts
-instead. A host build adds tmath with `add_subdirectory` and links
+Kiln fetches glm and hamr at the commits `kiln.workspace.cluau` pins into
+the checkout's `.kiln/` folder; `--dependency glm=<dir>` and
+`--dependency hamr=<dir>` use local checkouts instead. `--config dev`,
+`dev-asan`, `dev-ubsan`, `dev-tsan` and `dev-asan-ubsan` build without
+optimisation and with the sanitizers they name, and `--feature werror=1`
+makes warnings errors, as CI builds. A Kiln workspace uses tmath by
+checking it out inside itself and including its workspace (Kiln 0.5.1 or
+later), enabling the `tmath` plugin and depending on `tmath/tmath`; a glm
+or hamr plugin it already has is used instead of tmath's wrappers.
+
+With CMake:
+
+```sh
+cmake -S . -B build-cmake -DCMAKE_BUILD_TYPE=Release
+cmake --build build-cmake
+build-cmake/tmath_tests
+```
+
+glm and hamr are fetched at the commits `CMakeLists.txt` pins (the same
+ones); `-DTMATH_GLM_DIR=<dir>` and `-DTMATH_HAMR_DIR=<dir>` use local
+checkouts instead. A host build adds tmath with `add_subdirectory` and links
 `tmath::tmath`; a host that already has a `glm::glm` target keeps its own.
 
-The full suite, side by side and in every configuration, runs through
-[hamr](https://github.com/Aosiee/hamr): `hamr run` (`--tier nightly` adds
-the sanitizers).
+The suite, side by side, runs through
+[hamr](https://github.com/odd-fish-society/hamr): `hamr run` builds it with
+Kiln (`--set kilnConfig=dev-asan-ubsan` for the sanitizers, `--set
+builder=cmake` for CMake).
 
 ## Branches and releases
 

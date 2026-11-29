@@ -7,8 +7,9 @@ tmath keeps three kinds of branch.
   only moves forward to a `dev` commit that CI has passed, so CI does not
   run on `main` again.
 - **`dev`** is where work gathers between releases. Every push to it runs
-  the Linux workflow: GCC and Clang, Debug and Release, and the address and
-  undefined-behaviour sanitizers.
+  the Linux workflow: the suite built with Kiln with GCC (release and dev)
+  and Clang, and with the address and undefined-behaviour sanitizers, and
+  built with CMake once.
 - **Streams**, `stream/<name>`, are where a feature or a fix is built. Each
   one branches from `dev` and holds one piece of work. CI does not run on a
   push to a stream; to check one on GitHub before it lands, start the Linux
@@ -20,9 +21,9 @@ commit, and `dev` and `main` only fast-forward.
 ## Landing a stream
 
 1. Rebase the stream onto the latest `dev`.
-2. Run the suite locally on it: `hamr run` for the fast tier, or
-   `hamr run --tier nightly` for every configuration CI checks (see the
-   Building section of the README).
+2. Run the suite locally on it: `hamr run`, and `hamr run --set
+   kilnConfig=dev-asan-ubsan` for the sanitizers (see the Building section
+   of the README).
 3. Fast-forward `dev` to the stream and push `dev`.
 4. Delete the stream, locally and on GitHub if it was pushed.
 

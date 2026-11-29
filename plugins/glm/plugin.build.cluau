@@ -1,0 +1,14 @@
+// glm, the dependency of that name (header-only). GLM_FORCE_DEPTH_ZERO_TO_ONE
+// is tmath's clip-depth convention, so it is defined for everything that can
+// include glm; Conventions.h refuses to compile without it.
+
+plugin "glm" {
+    enabled_by_default = false,
+}
+
+c_library "glm" {
+    sources = {},
+    public_includes = { "dep:glm" },
+    defines = { "GLM_FORCE_DEPTH_ZERO_TO_ONE" },
+    cpp_std = "c++20",
+}

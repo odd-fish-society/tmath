@@ -1,0 +1,12 @@
+// hamr's C++ test library, the dependency of that name: the one header
+// hamr/test.h, for the suite.
+
+plugin "hamr" {
+    enabled_by_default = false,
+}
+
+module "test" {
+    sources = {},
+    public_includes = { "dep:hamr/include" },
+    cpp_std = "c++17",
+}

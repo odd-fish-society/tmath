@@ -1,0 +1,6 @@
+// The suite: every case in tests/, on hamr's C++ test library.
+target "tmath_tests" {
+    platforms = { "linux" },
+    enable_plugins = { "tmath_tests", "tmath", "glm", "hamr" },
+    link = { "tmath_tests/tests" },
+}

@@ -162,7 +162,7 @@ namespace tmath {
 				out.Scale.x = -out.Scale.x;
 
 			glm::mat3 rot(1.0f);
-			bool valid[3];
+			bool valid[3] = {};
 			int validCount = 0;
 			for (int c = 0; c < 3; ++c)
 			{

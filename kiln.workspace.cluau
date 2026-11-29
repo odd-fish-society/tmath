@@ -1,0 +1,30 @@
+// tmath's Kiln workspace. glm and hamr (the suite's test library) are
+// dependencies: Kiln fetches them at the commits below into .kiln/store and
+// links them at .kiln/deps/<name> (`--dependency glm=<dir>` builds against
+// your own checkout instead). CMakeLists.txt pins the same commits for the
+// CMake build.
+//
+//     kiln build tmath_tests                        the suite, at .kiln/out/linux-release/bin/tmath_tests
+//     kiln build tmath_tests --config dev-asan-ubsan   with the sanitizers
+//
+// A workspace that includes this one (Kiln 0.5) and has glm or hamr of its
+// own uses those instead, and fetches nothing.
+
+workspace "tmath" {
+    kiln_version = ">=0.4",
+    strict_globs = true,
+    cpp_std = "c++20",
+    default_config = "release",
+}
+
+// glm 1.0.1 and later, at the commit tmath is checked against.
+dependency "glm" {
+    git = "https://github.com/g-truc/glm.git",
+    commit = "e7970a8b26732f1b0df9690f7180546f8c30e48e",
+}
+
+// hamr 0.2.1: only its C++ test library, for the suite.
+dependency "hamr" {
+    git = "https://github.com/odd-fish-society/hamr.git",
+    commit = "bf6027108676679c16a684ef3c5e0ccf2825a85c",
+}

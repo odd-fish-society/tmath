@@ -1,0 +1,17 @@
+// The library: the headers in include/tmath/ and the one source file.
+
+const flags = require "build/flags"
+
+plugin "tmath" {
+    enabled_by_default = false,
+    public_deps = { "glm" },
+}
+
+module "tmath" {
+    sources = glob("../../src/*.cpp"),
+    public_includes = { "../../include" },
+    deps = { public = { "glm/glm" } },
+    flags = flags.flags,
+    public_link_flags = flags.link_flags,
+    cpp_std = "c++20",
+}

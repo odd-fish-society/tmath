@@ -1,7 +1,8 @@
 # tmath - Tiny Math: the math conventions, geometry, intersections,
 # transforms, projections, colour, sampling, spherical harmonics and a
-# deterministic random stream, on glm. This file is the standalone build and
-# what a host's CMake build adds with add_subdirectory.
+# deterministic random stream, on glm. This file is the CMake build: standalone,
+# or what a host's CMake build adds with add_subdirectory. Kiln builds tmath
+# from kiln.workspace.cluau, which pins the same commits.
 cmake_minimum_required(VERSION 3.20)
 
 # The version is set once, in the header.
@@ -26,7 +27,7 @@ set(TMATH_HAMR_DIR "" CACHE PATH "A hamr checkout, for the suite's test library 
 
 # The pinned dependencies: glm, and hamr's C++ test library for the suite.
 set(TMATH_GLM_COMMIT e7970a8b26732f1b0df9690f7180546f8c30e48e)
-set(TMATH_HAMR_COMMIT a4d43e9ffe9c084955d28aab5d77c71ff2c8f597) # hamr 0.1.0 (v0.1.0)
+set(TMATH_HAMR_COMMIT bf6027108676679c16a684ef3c5e0ccf2825a85c) # hamr 0.2.1 (v0.2.1)
 
 # Only headers are needed from either, so neither project's own CMake build
 # runs: SOURCE_SUBDIR names a directory without a CMakeLists.txt.
@@ -79,7 +80,7 @@ target_compile_definitions(tmath PUBLIC GLM_FORCE_DEPTH_ZERO_TO_ONE)
 tmath_flags(tmath)
 
 if(TMATH_BUILD_TESTS)
-    tmath_source_of(hamr https://github.com/Aosiee/hamr.git ${TMATH_HAMR_COMMIT} TMATH_HAMR_DIR TMATH_HAMR_SOURCE)
+    tmath_source_of(hamr https://github.com/odd-fish-society/hamr.git ${TMATH_HAMR_COMMIT} TMATH_HAMR_DIR TMATH_HAMR_SOURCE)
     file(GLOB TMATH_TEST_SOURCES CONFIGURE_DEPENDS tests/*.cpp)
     add_executable(tmath_tests ${TMATH_TEST_SOURCES})
     target_include_directories(tmath_tests PRIVATE "${TMATH_HAMR_SOURCE}/include")
