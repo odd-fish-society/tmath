@@ -1,0 +1,24 @@
+// tmath's documentation, built with Lantern (github.com/odd-fish-society/lantern):
+//
+//     lantern check                  the gate: links, pages, coverage
+//     lantern render --serve         the site, at http://127.0.0.1:8040/
+//
+// The manual is docs/manual/; the API pages come from the public headers
+// in include/tmath/.
+
+const lantern = require("@lantern/project")
+
+const project = lantern.project("tmath", {
+	title = "tmath",
+	version = lantern.versionFrom("include/tmath/Version.h"),
+	intro = "Tiny Math: the math a real-time 3D program needs on top of glm, with its conventions written down and checked. glm stays the vocabulary; tmath adds the rules every use of it follows and the functions built on them.",
+})
+
+project:sections({
+	{ id = "guide", title = "Guide" },
+})
+project:pages("docs/manual/**/*.md")
+
+project:cpp({ headers = "include/tmath/*.h", plain = true })
+
+project:coverage({ baseline = "docs/coverage.baseline.txt" })

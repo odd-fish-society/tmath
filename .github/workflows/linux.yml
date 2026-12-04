@@ -1,7 +1,8 @@
 # Builds tmath's suite with Kiln and runs it in each configuration it is
 # checked in: GCC release and dev, Clang release, and the address and
 # undefined-behaviour sanitizers, warnings as errors. One job builds and runs
-# it with CMake instead, so the CMake build can't break unnoticed.
+# it with CMake instead, so the CMake build can't break unnoticed, and one
+# checks and renders tmath's docs with Lantern.
 #
 # Kiln fetches glm and hamr (the suite's test library) at the commits
 # kiln.workspace.cluau pins; the setup-kiln action caches them between runs.
@@ -85,3 +86,19 @@ jobs:
 
       - name: Test
         run: timeout 15m build-cmake/tmath_tests
+
+  docs:
+    name: docs
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: odd-fish-society/lantern/.github/actions/setup-lantern@v0.1.0
+        with:
+          version: 0.1.0
+
+      - name: Check and render the docs
+        run: |
+          lantern check
+          lantern render --out site

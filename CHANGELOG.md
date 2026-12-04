@@ -4,6 +4,13 @@ Each release is an annotated tag (`v0.x.0`, or `v0.x.y` for a release of
 fixes only) whose message is the entry below. Versions before 1.0 may change
 the API; every entry says what callers need to change.
 
+## Unreleased
+
+- The docs are built with Lantern: `docs.cluau` declares them, an overview
+  is the manual page (`docs/manual/`), the API pages come from the public
+  headers, each release publishes the site to GitHub Pages and attaches its
+  database, and CI runs `lantern check`.
+
 ## 0.2.0
 
 tmath builds with Kiln. Existing callers don't need to change.
