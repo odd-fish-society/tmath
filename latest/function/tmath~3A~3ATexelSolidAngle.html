@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::TexelSolidAngle - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-texelsolidangle">tmath::TexelSolidAngle</h1>
+<p><em>Function</em></p>
+<pre><code>float TexelSolidAngle(uint32_t u, uint32_t v, uint32_t size)</code></pre>
+<p>The EXACT solid angle of cube-map texel (u, v) on a size x size face: the spherical rectangle's area by the corner-atan2 form (the face at distance 1, its texel corners at [-1, 1] coordinates).</p>
+<p>The six faces' texels sum to 4 pi. (The old point approximation, inv^2 / (x^2 + y^2 + 1)^1.5, under-projected the small faces' SH irradiance by ~13%, which the IBL furnace exposed as the dielectric-vs-metal band mismatch.) Precondition: size &gt; 0, u and v &lt; size.</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

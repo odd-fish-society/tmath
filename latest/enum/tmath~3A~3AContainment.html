@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::Containment - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-containment">tmath::Containment</h1>
+<p><em>Enumeration</em></p>
+<p>---- Volumes vs frustum ----------------------------------------------------- Outside: wholly outside one plane.</p>
+<p>Inside: wholly inside every plane. Intersect: anything else. The test is per plane, so it is CONSERVATIVE: a box near a frustum corner - outside the frustum but straddling two of its planes' extensions - reports Intersect, never a false Outside. A volume touching a plane from outside (distance exactly 0) is Intersect.</p>
+<h2 id="values">Values</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Value</th><th>Description</th></tr>
+<tr><td>Outside</td><td></td><td></td></tr>
+<tr><td>Intersect</td><td></td><td></td></tr>
+<tr><td>Inside</td><td></td><td></td></tr>
+</table></div>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html" class="current">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="functions">Functions</h1>
+<h2 id="functions-1">Functions</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../function/tmath~3A~3ABlackbodyColourLinear.html">tmath::BlackbodyColourLinear</a></td><td>---- Blackbody -------------------------------------------------------------- The blackbody (Planckian-locus) colour for a colour temperature, in LINEAR RGB: the standard Kelvin -&gt; sRGB fit (Helland's, 1000-40000 K, clamped), linearized.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AClamp.html">tmath::Clamp</a></td><td>---- Range ------------------------------------------------------------------ std::clamp's semantics: lo when x &lt; lo, hi when hi &lt; x, else x (a NaN x passes through).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AClassifyAABB.html">tmath::ClassifyAABB</a></td><td>Centre/extents form: per plane, the box's projected half-size on the normal is r = dot(Extents, |Normal|).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AClassifySphere.html">tmath::ClassifySphere</a></td><td>The empty sphere is Outside.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AComposeTransform.html">tmath::ComposeTransform</a></td><td>The TRS composition: T * R(euler) * S.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AConcentricDisc.html">tmath::ConcentricDisc</a></td><td>The concentric disc (Shirley-Chiu 1997): the square's concentric squares map to the disc's concentric circles, so the map is area-preserving (a uniform u gives a uniform point) with low distortion.</td></tr>
+<tr><td><a href="../function/tmath~3A~3ACosineHemisphereDirection.html">tmath::CosineHemisphereDirection</a></td><td>Cosine-weighted on the +Z hemisphere (Malley's method: the concentric disc lifted onto the hemisphere).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ACosineHemispherePdf.html">tmath::CosineHemispherePdf</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3ADecomposeTransform.html">tmath::DecomposeTransform</a></td><td>The inverse of ComposeTransform for an affine T * R * S matrix.</td></tr>
+<tr><td><a href="../function/tmath~3A~3ADegreesToRadians.html">tmath::DegreesToRadians</a></td><td>The conversions multiply by the same literal glm::radians/glm::degrees do, so they are bit-identical to glm's (an angle case pins it).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AEulerDegreesToMatrix.html">tmath::EulerDegreesToMatrix</a></td><td>The rotation part of the convention as a 4x4 (the exact product ComposeTransform has always built: three glm::rotate matrices).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AEulerDegreesToQuat.html">tmath::EulerDegreesToQuat</a></td><td>The same rotation as EulerDegreesToMatrix, as a unit quaternion: q = qx * qy * qz (so q rotates v as Rx Ry Rz v).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AHalton.html">tmath::Halton</a></td><td>The Halton sequence's value at index in one dimension (its base, by convention the dimension's prime: 2, 3, 5, 7...).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AHalton2D.html">tmath::Halton2D</a></td><td>The 2D Halton point (bases 2 and 3).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AHammersley.html">tmath::Hammersley</a></td><td>The 2D Hammersley point i of a set of n: (i / n, the base-2 radical inverse of i).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AHsvToRgb.html">tmath::HsvToRgb</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3AInverseLerp.html">tmath::InverseLerp</a></td><td>The t for which Lerp(a, b, t) == value, unclamped.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AIsNearlyZero.html">tmath::IsNearlyZero</a></td><td>|x| &lt;= absTolerance (a NaN is not near zero).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ALerp.html">tmath::Lerp</a></td><td>---- Interpolation ---------------------------------------------------------- a + (b - a) * t, unclamped (t outside [0, 1] extrapolates).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ALinearToSrgb.html">tmath::LinearToSrgb</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3ALinearToSrgbFast.html">tmath::LinearToSrgbFast</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3ALinearizeDepth.html">tmath::LinearizeDepth</a></td><td>The view depth (positive distance along -Z) of a stored depth d from Perspective(.., near, far): the inverse n f / (f - d (f - n)).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ALookAt.html">tmath::LookAt</a></td><td>The view matrix of a camera at eye looking at target (right-handed: the camera looks down its -Z).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ALuminance.html">tmath::Luminance</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3ANearlyEqual.html">tmath::NearlyEqual</a></td><td>---- Comparison ------------------------------------------------------------- |a - b| &lt;= absTolerance (the floor near zero) OR |a - b| &lt;= relTolerance * max(|a|, |b|) (the scale at large magnitudes).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ANormalizeAngle.html">tmath::NormalizeAngle</a></td><td>The angle wrapped into (-pi, pi]: +pi stays +pi, -pi becomes +pi (the one representative of the half-turn; atan2's upper end).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AOrthographic.html">tmath::Orthographic</a></td><td>An orthographic projection of the view-space box [left, right] x [bottom, top] x [-near, -far].</td></tr>
+<tr><td><a href="../function/tmath~3A~3AOverlaps.html">tmath::Overlaps</a></td><td>---- AABB vs AABB ----------------------------------------------------------- Inclusive (touching faces overlap); an empty box overlaps nothing.</td></tr>
+<tr><td><a href="../function/tmath~3A~3APerspective.html">tmath::Perspective</a></td><td>A perspective projection: vertical field of view (radians), aspect = width / height.</td></tr>
+<tr><td><a href="../function/tmath~3A~3APerspectiveReverseZ.html">tmath::PerspectiveReverseZ</a></td><td>The reverse-Z perspective: near -&gt; depth 1, far -&gt; depth 0 (the depth precision of a float buffer then spreads evenly in log distance).</td></tr>
+<tr><td><a href="../function/tmath~3A~3APerspectiveReverseZInfinite.html">tmath::PerspectiveReverseZInfinite</a></td><td>The reverse-Z perspective with the far plane at infinity: near -&gt; 1, depth -&gt; 0 as the distance grows without bound (d = near / z).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AQuatToEulerDegrees.html">tmath::QuatToEulerDegrees</a></td><td>The convention's Euler angles (degrees) of a unit quaternion (through its rotation matrix, so the extraction rules are RotationToEulerDegrees').</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARadiansToDegrees.html">tmath::RadiansToDegrees</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3ARadicalInverse.html">tmath::RadicalInverse</a></td><td>The radical inverse in any base &gt;= 2: the base-b digits of index mirrored about the radix point, in [0, 1).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARadicalInverseBase2.html">tmath::RadicalInverseBase2</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3ARadicalInverseBase2D.html">tmath::RadicalInverseBase2D</a></td><td>The base-2 radical inverse (van der Corput): the index's bits mirrored about the binary point, by bit reversal.</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARayAABB.html">tmath::RayAABB</a></td><td>---- Ray vs AABB (slab) ----------------------------------------------------- The slab method (Kay-Kajiya): the overlap of the ray's three per-axis entry/exit intervals.</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARayPlane.html">tmath::RayPlane</a></td><td>---- Ray vs plane ----------------------------------------------------------- The point/normal form: the plane through <code>point</code> with <code>normal</code> (need not be unit; the parallel test is |dot(direction, normal)| &lt; kEpsilon, so unit vectors make it an angle).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARaySphere.html">tmath::RaySphere</a></td><td>---- Ray vs sphere ---------------------------------------------------------- The quadratic |o + t d - c|^2 = r^2 (Direction need not be unit).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARayTriangle.html">tmath::RayTriangle</a></td><td>Inclusive: U &gt;= 0, V &gt;= 0, U + V &lt;= 1, so a ray through an edge or a vertex hits.</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARemap.html">tmath::Remap</a></td><td>value mapped from [inMin, inMax] onto [outMin, outMax], unclamped (InverseLerp then Lerp; an empty input range maps to outMin).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AReverseBits32.html">tmath::ReverseBits32</a></td><td>---- Low-discrepancy sequences ---------------------------------------------- The 32 bits reversed (bit 0 &lt;-&gt; bit 31).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARgbToHsv.html">tmath::RgbToHsv</a></td><td>---- HSV &lt;-&gt; RGB ---------------------------------------------------------- All components in [0, 1], hue in turns (0 = red, 1/3 = green, 2/3 = blue).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ARotationToEulerDegrees.html">tmath::RotationToEulerDegrees</a></td><td>The Euler angles (degrees) of a pure rotation matrix, in the convention above (the gimbal-lock fold included).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ASaturate.html">tmath::Saturate</a></td><td>Clamp to [0, 1].</td></tr>
+<tr><td><a href="../function/tmath~3A~3AShConvolveCosineLobe.html">tmath::ShConvolveCosineLobe</a></td><td>Radiance coefficients -&gt; irradiance coefficients: each band scaled by its cosine-lobe factor.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AShEvaluate.html">tmath::ShEvaluate</a></td><td>The reconstruction at a unit direction: sum of C_i x basis_i, in index order.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AShEvaluateBasis.html">tmath::ShEvaluateBasis</a></td><td>The 9 basis values at a UNIT direction.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AShIrradiance.html">tmath::ShIrradiance</a></td><td>The irradiance at normal n from radiance coefficients.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AShProjectAdd.html">tmath::ShProjectAdd</a></td><td>Projection, one sample at a time: sh += value x basis(direction) x solidAngle (per coefficient, in that order).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AShortestAngleDelta.html">tmath::ShortestAngleDelta</a></td><td>The signed shortest rotation from <code>from</code> to <code>to</code>, in (-pi, pi]: ShortestAngleDelta(from, to) added to <code>from</code> reaches <code>to</code> (modulo a full turn) by the short way round, across the +-pi seam included.</td></tr>
+<tr><td><a href="../function/tmath~3A~3ASign.html">tmath::Sign</a></td><td>-1, 0 or +1 (as T).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ASmoothStep.html">tmath::SmoothStep</a></td><td>---- Easing and small helpers ----------------------------------------------- GLSL's smoothstep: the Hermite 3t^2 - 2t^3 of t = Saturate((x - edge0) / (edge1 - edge0)).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ASquare.html">tmath::Square</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3ASrgbToLinear.html">tmath::SrgbToLinear</a></td><td>---- sRGB &lt;-&gt; linear (IEC 61966-2-1) ------------------------------------ The exact piecewise curve with the standard's constants: the linear toe below the knee (0.04045 encoded, 0.0031308 linear), the 2.4 power above it.</td></tr>
+<tr><td><a href="../function/tmath~3A~3ASrgbToLinearFast.html">tmath::SrgbToLinearFast</a></td><td>---- sRGB &lt;-&gt; linear, APPROXIMATE ----------------------------------------- Fast forms for bulk work where a few thousandths do not matter (never for a cook or a value that is compared or stored).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ATexelSolidAngle.html">tmath::TexelSolidAngle</a></td><td>The EXACT solid angle of cube-map texel (u, v) on a size x size face: the spherical rectangle's area by the corner-atan2 form (the face at distance 1, its texel corners at [-1, 1] coordinates).</td></tr>
+<tr><td><a href="../function/tmath~3A~3ATransformAABB.html">tmath::TransformAABB</a></td><td>The box bounding <code>box</code> transformed by the AFFINE matrix <code>m</code> (its last row is ignored and taken as 0, 0, 0, 1 - a projective matrix needs the 8 corners divided by w instead).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AUniformHemisphereDirection.html">tmath::UniformHemisphereDirection</a></td><td>Uniform on the +Z hemisphere: z = u.x in [0, 1).</td></tr>
+<tr><td><a href="../function/tmath~3A~3AUniformSphereDirection.html">tmath::UniformSphereDirection</a></td><td>Uniform on the unit sphere: z = 1 - 2 u.x, phi = 2 pi u.y.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AWrap.html">tmath::Wrap</a></td><td>x wrapped into the half-open [min, max), periodically: Wrap(-1, 0, 4) == 3, Wrap(4, 0, 4) == 0.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AkForward.html">tmath::kForward</a></td><td></td></tr>
+<tr><td><a href="../function/tmath~3A~3AkRight.html">tmath::kRight</a></td><td>The world basis.</td></tr>
+<tr><td><a href="../function/tmath~3A~3AkUp.html">tmath::kUp</a></td><td></td></tr>
+</table></div>
+<h2 id="macros">Macros</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../macro/TMATH_VERSION_MAJOR.html">TMATH_VERSION_MAJOR</a></td><td>tmath's version, set once here (CMakeLists.txt reads it).</td></tr>
+<tr><td><a href="../macro/TMATH_VERSION_MINOR.html">TMATH_VERSION_MINOR</a></td><td>tmath's version, set once here (CMakeLists.txt reads it).</td></tr>
+<tr><td><a href="../macro/TMATH_VERSION_PATCH.html">TMATH_VERSION_PATCH</a></td><td>tmath's version, set once here (CMakeLists.txt reads it).</td></tr>
+<tr><td><a href="../macro/TMATH_VERSION_STRING.html">TMATH_VERSION_STRING</a></td><td>tmath's version, set once here (CMakeLists.txt reads it).</td></tr>
+</table></div>
+<h2 id="constants">Constants</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../constant/tmath~3A~3AkClipDepthZeroToOne.html">tmath::kClipDepthZeroToOne</a></td><td>The clip depth range glm builds: [0, 1] (asserted).</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkDegToRad.html">tmath::kDegToRad</a></td><td>The degree &lt;-&gt; radian factors (the same literals glm::radians and glm::degrees use, so Angle.h's conversions are bit-identical to them).</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkDegToRadD.html">tmath::kDegToRadD</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkEpsilon.html">tmath::kEpsilon</a></td><td>---- Tolerances ------------------------------------------------------------- The default ABSOLUTE tolerance (NearlyEqual, IsNearlyZero): the comparison floor near zero, where a relative tolerance shrinks to nothing.</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkEpsilonD.html">tmath::kEpsilonD</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkHalfPi.html">tmath::kHalfPi</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkHalfPiD.html">tmath::kHalfPiD</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkInvPi.html">tmath::kInvPi</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkInvPiD.html">tmath::kInvPiD</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkLuminanceB.html">tmath::kLuminanceB</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkLuminanceG.html">tmath::kLuminanceG</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkLuminanceR.html">tmath::kLuminanceR</a></td><td>---- Luminance ---------------------------------------------------------- Rec.</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkPi.html">tmath::kPi</a></td><td>---- pi ---------------------------------------------------------------------</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkPiD.html">tmath::kPiD</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkRadToDeg.html">tmath::kRadToDeg</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkRadToDegD.html">tmath::kRadToDegD</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkRelativeEpsilon.html">tmath::kRelativeEpsilon</a></td><td>The default RELATIVE tolerance (NearlyEqual): a fraction of the larger magnitude - about 84 float ulps (float epsilon is 1.19e-7), about 4500 double ulps.</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkRelativeEpsilonD.html">tmath::kRelativeEpsilonD</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkShBand0.html">tmath::kShBand0</a></td><td>sqrt(1 / (4 pi))</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkShBand1.html">tmath::kShBand1</a></td><td>sqrt(3 / (4 pi))</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkShBand2Cross.html">tmath::kShBand2Cross</a></td><td>sqrt(15 / (4 pi))  (xy, yz, xz)</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkShBand2Square.html">tmath::kShBand2Square</a></td><td>sqrt(15 / (16 pi)) (x^2 - y^2)</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkShBand2Zonal.html">tmath::kShBand2Zonal</a></td><td>sqrt(5 / (16 pi))  (3z^2 - 1)</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkShCosineLobeBand0.html">tmath::kShCosineLobeBand0</a></td><td>The cosine lobe's convolution (Ramamoorthi &amp; Hanrahan 2001, A-hat_l): irradiance E(n) = sum_lm A_l L_lm Y_lm(n) for a radiance L projected to L_lm.</td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkShCosineLobeBand1.html">tmath::kShCosineLobeBand1</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkShCosineLobeBand2.html">tmath::kShCosineLobeBand2</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkTwoPi.html">tmath::kTwoPi</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkTwoPiD.html">tmath::kTwoPiD</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkUniformHemispherePdf.html">tmath::kUniformHemispherePdf</a></td><td></td></tr>
+<tr><td><a href="../constant/tmath~3A~3AkUniformSpherePdf.html">tmath::kUniformSpherePdf</a></td><td></td></tr>
+</table></div>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

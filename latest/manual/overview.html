@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html" class="current">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="overview">Overview</h1>
+<p>tmath is the math a real-time 3D program needs on top of <a href="https://github.com/g-truc/glm">glm</a>. glm stays the vocabulary (<code>glm::vec3</code>, <code>glm::mat4</code>, <code>glm::quat</code>); tmath adds the rules every use of it follows and the functions built on them.</p>
+<pre><code class="language-cpp">#include &quot;tmath/tmath.h&quot;
+
+const glm::mat4 proj = tmath::Perspective(tmath::DegreesToRadians(60.0f), 16.0f / 9.0f, 0.1f, 1000.0f);
+const float viewDepth = tmath::LinearizeDepth(storedDepth, 0.1f, 1000.0f);
+
+const tmath::Ray ray{ origin, direction };
+if (const auto t = tmath::RayPlane(ray, point, normal))
+    hit = ray.At(*t);
+
+tmath::RandomStream random(1234);         // the same sequence on every platform
+const glm::vec3 dir = random.UnitVector();</code></pre>
+<h2 id="the-conventions">The conventions</h2>
+<p>Written down in <code>Conventions.h</code> and checked at compile time where the compiler can check them:</p>
+<ul>
+<li><strong>Right-handed</strong>, cameras look down -Z, <strong>+Y up</strong>.
+</li>
+<li><strong>Radians</strong> in the API; degrees only in serialized and user-facing values, converted with <code>Angle.h</code>.
+</li>
+<li><strong>Clip depth is [0, 1]</strong> (Vulkan's). <code>GLM_FORCE_DEPTH_ZERO_TO_ONE</code> must be defined for every translation unit that uses glm; tmath's build defines it publicly, and <code>Conventions.h</code> refuses to compile without it.
+</li>
+<li><strong>Colour is linear RGB</strong>; sRGB is an edge encoding (<code>Colour.h</code>).
+</li>
+<li><strong>Determinism:</strong> the arithmetic-only functions are bit-stable across platforms and compilers given no FMA contraction (tmath compiles with <code>-ffp-contract=off</code>); functions that call <code>sin</code>, <code>cos</code>, <code>pow</code> and the like follow the platform's libm.
+</li>
+</ul>
+<h2 id="the-headers">The headers</h2>
+<p><code>tmath/tmath.h</code> includes every header; include the one you need where compile time matters.</p>
+<div class="table-wrap"><table>
+<tr><th>Header</th><th>Holds</th></tr>
+<tr><td><code>Conventions.h</code></td><td>the conventions and their compile-time checks</td></tr>
+<tr><td><code>Constants.h</code></td><td>the math constants, in float and double</td></tr>
+<tr><td><code>Scalar.h</code></td><td>the scalar helpers</td></tr>
+<tr><td><code>Angle.h</code></td><td>the degree and radian conversions</td></tr>
+<tr><td><code>Geometry.h</code></td><td>the primitives: <a href="../type/tmath~3A~3ARay.html">tmath::Ray</a>, <a href="../type/tmath~3A~3APlane.html">tmath::Plane</a>, <a href="../type/tmath~3A~3AAABB.html">tmath::AABB</a>, <a href="../type/tmath~3A~3ASphere.html">tmath::Sphere</a>, <a href="../type/tmath~3A~3AFrustum.html">tmath::Frustum</a></td></tr>
+<tr><td><code>Intersect.h</code></td><td>the intersection tests between the primitives</td></tr>
+<tr><td><code>Transform.h</code></td><td>the Euler convention, TRS composition and decomposition, <a href="../type/tmath~3A~3ATRS.html">tmath::TRS</a></td></tr>
+<tr><td><code>WorldTransform.h</code></td><td><a href="../type/tmath~3A~3AWorldTransform.html">tmath::WorldTransform</a>: a double position and a float basis</td></tr>
+<tr><td><code>Projection.h</code></td><td>the projection and view builders, depth linearisation</td></tr>
+<tr><td><code>Colour.h</code></td><td>sRGB, luminance, blackbody and HSV</td></tr>
+<tr><td><code>Sampling.h</code></td><td>low-discrepancy sequences and the standard warps</td></tr>
+<tr><td><code>SphericalHarmonics.h</code></td><td>order-2 spherical harmonics and the cube-map texel solid angle</td></tr>
+<tr><td><code>RandomStream.h</code></td><td><a href="../type/tmath~3A~3ARandomStream.html">tmath::RandomStream</a>: seeded random numbers, the same on every platform</td></tr>
+</table></div>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

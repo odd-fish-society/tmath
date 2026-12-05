@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html" class="current">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="types">Types</h1>
+<h2 id="types-1">Types</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../type/tmath~3A~3AAABB.html">tmath::AABB</a></td><td>---- AABB ------------------------------------------------------------------- An axis-aligned box, Min..Max inclusive.</td></tr>
+<tr><td><a href="../type/tmath~3A~3AFrustum.html">tmath::Frustum</a></td><td>A default-constructed Frustum is meaningless (six copies of Plane's default, i.e. the half-space y &gt;= 0) until FromViewProjection fills it.</td></tr>
+<tr><td><a href="../type/tmath~3A~3APlane.html">tmath::Plane</a></td><td>---- Plane ------------------------------------------------------------------ The points p with dot(Normal, p) == Distance: Normal is unit length and Distance is the plane's signed distance from the origin along it.</td></tr>
+<tr><td><a href="../type/tmath~3A~3ARandomStream.html">tmath::RandomStream</a></td><td></td></tr>
+<tr><td><a href="../type/tmath~3A~3ARandomStream~3A~3AState.html">tmath::RandomStream::State</a></td><td></td></tr>
+<tr><td><a href="../type/tmath~3A~3ARay.html">tmath::Ray</a></td><td>---- Ray -------------------------------------------------------------------- Origin + t * Direction for t &gt;= 0.</td></tr>
+<tr><td><a href="../type/tmath~3A~3ARayTriangleHit.html">tmath::RayTriangleHit</a></td><td></td></tr>
+<tr><td><a href="../type/tmath~3A~3ASh9.html">tmath::Sh9</a></td><td></td></tr>
+<tr><td><a href="../type/tmath~3A~3AShBasis9.html">tmath::ShBasis9</a></td><td></td></tr>
+<tr><td><a href="../type/tmath~3A~3AShCoefficients9.html">tmath::ShCoefficients9</a></td><td>9 coefficients of a scalar (T = float) or RGB (T = glm::vec3) function.</td></tr>
+<tr><td><a href="../type/tmath~3A~3AShRgb9.html">tmath::ShRgb9</a></td><td></td></tr>
+<tr><td><a href="../type/tmath~3A~3ASphere.html">tmath::Sphere</a></td><td>---- Sphere ----------------------------------------------------------------- Center and Radius (&gt;= 0; a zero radius is a point).</td></tr>
+<tr><td><a href="../type/tmath~3A~3ATRS.html">tmath::TRS</a></td><td>Translation, rotation (a unit quaternion) and scale: the TRS form with no Euler angles in it (no gimbal lock, no angle wrap).</td></tr>
+<tr><td><a href="../type/tmath~3A~3AWorldTransform.html">tmath::WorldTransform</a></td><td></td></tr>
+</table></div>
+<h2 id="enumerations">Enumerations</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../enum/tmath~3A~3AContainment.html">tmath::Containment</a></td><td>---- Volumes vs frustum ----------------------------------------------------- Outside: wholly outside one plane.</td></tr>
+<tr><td><a href="../enum/tmath~3A~3AFrustumPlane.html">tmath::FrustumPlane</a></td><td>---- Frustum ---------------------------------------------------------------- Six planes, normals pointing INTO the frustum: a point is inside when every SignedDistance is &gt;= 0.</td></tr>
+<tr><td><a href="../enum/tmath~3A~3ATriangleSides.html">tmath::TriangleSides</a></td><td>---- Ray vs triangle (Moller-Trumbore) -------------------------------------- The front face is counter-clockwise a, b, c seen from the ray's side: its normal (b - a) x (c - a) faces the ray origin (Plane::FromPoints's convention).</td></tr>
+</table></div>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

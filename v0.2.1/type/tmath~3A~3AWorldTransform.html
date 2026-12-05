@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::WorldTransform - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-worldtransform">tmath::WorldTransform</h1>
+<p><em>Type</em></p>
+<p><em>No description yet.</em></p>
+<h2 id="members">Members</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Type</th><th>Description</th></tr>
+<tr><td><a href="../member/tmath~3A~3AWorldTransform.Position.html">Position</a></td><td><code>glm::dvec3</code></td><td></td></tr>
+<tr><td><a href="../member/tmath~3A~3AWorldTransform.Basis.html">Basis</a></td><td><code>glm::mat3</code></td><td>rotation * scale (columns: the scaled axes)</td></tr>
+</table></div>
+<h2 id="functions">Functions</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../method/tmath~3A~3AWorldTransform.FromLocal.html">FromLocal</a></td><td>A TRS in ComposeTransform's convention (T * R * S, Euler degrees applied X-&gt;Y-&gt;Z, tmath/Transform.h).</td></tr>
+<tr><td><a href="../method/tmath~3A~3AWorldTransform.operator~2A.html">operator*</a></td><td>this * child: the child expressed in this transform's space.</td></tr>
+<tr><td><a href="../method/tmath~3A~3AWorldTransform.Inverse.html">Inverse</a></td><td>Its inverse (the basis must be invertible: no zero scale axis).</td></tr>
+<tr><td><a href="../method/tmath~3A~3AWorldTransform.TransformPoint.html">TransformPoint</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3AWorldTransform.TransformDirection.html">TransformDirection</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3AWorldTransform.ToRelative.html">ToRelative</a></td><td>The float 4x4 the GPU draws with: the translation is taken relative to <code>origin</code> in double (exact for any representable pair), then rounded once to float.</td></tr>
+<tr><td><a href="../method/tmath~3A~3AWorldTransform.Decompose.html">Decompose</a></td><td>Its TRS in ComposeTransform's convention (DecomposeTransform's rules for the basis: positive scales, the gimbal-lock fold).</td></tr>
+</table></div>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

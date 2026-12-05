@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::TransformAABB - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-transformaabb">tmath::TransformAABB</h1>
+<p><em>Function</em></p>
+<pre><code>AABB TransformAABB(const AABB&amp; box, const glm::mat4&amp; m)</code></pre>
+<p>The box bounding <code>box</code> transformed by the AFFINE matrix <code>m</code> (its last row is ignored and taken as 0, 0, 0, 1 - a projective matrix needs the 8 corners divided by w instead).</p>
+<p>Arvo's method (&quot;Transforming axis-aligned bounding boxes&quot;, Graphics Gems, 1990): each output axis starts at the translation and adds, per input axis, the smaller and the larger of m_ij * Min_j and m_ij * Max_j. That is exactly the min and max of the 8 transformed corners, in 18 multiplies instead of 8 matrix products. The empty box stays empty. Min and Max must be finite otherwise: an unbounded axis gives 0 * inf = NaN on the other axes.</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

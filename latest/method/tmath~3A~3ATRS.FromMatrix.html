@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FromMatrix - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="frommatrix">FromMatrix</h1>
+<p><em>Method</em> of <a href="../type/tmath~3A~3ATRS.html">tmath::TRS</a></p>
+<pre><code>TRS FromMatrix(const glm::mat4&amp; m)</code></pre>
+<p>The decomposition of an affine T * R * S matrix.</p>
+<p>Unlike DecomposeTransform, a reflection (determinant &lt; 0) is kept: the X scale goes negative and the rotation stays proper, so ToMatrix reproduces the input (up to rounding). Which axis carries the sign is a choice - a matrix built with a negative Y scale comes back as a negative X scale and a rotation that includes a half turn. A zero scale axis carries no direction, so its rotation column is rebuilt to complete a proper rotation around the remaining ones (one zero axis: the cross product of the other two, which keeps them exactly; two: any perpendicular pair; three: the identity). ToMatrix then reproduces the input, since the rebuilt columns are scaled by zero; the rotation's component about a lone surviving axis is not recoverable and is a choice.</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::AABB - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-aabb">tmath::AABB</h1>
+<p><em>Type</em></p>
+<p>---- AABB ------------------------------------------------------------------- An axis-aligned box, Min..Max inclusive.</p>
+<p>The default-constructed box is the EMPTY box (Min = +inf, Max = -inf): it contains nothing, Expand grows it to exactly what it is given, and the intersect functions treat it as missing every test. A box with Min == Max on some axis (a point, a flat box) is not empty. Center/Extents/Size of the empty box are zero.</p>
+<h2 id="members">Members</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Type</th><th>Description</th></tr>
+<tr><td><a href="../member/tmath~3A~3AAABB.Min.html">Min</a></td><td><code>glm::vec3</code></td><td></td></tr>
+<tr><td><a href="../member/tmath~3A~3AAABB.Max.html">Max</a></td><td><code>glm::vec3</code></td><td></td></tr>
+</table></div>
+<h2 id="functions">Functions</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.Empty.html">Empty</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.FromCorners.html">FromCorners</a></td><td>Min/Max taken per component, so the corners may come in any order.</td></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.FromCenterExtents.html">FromCenterExtents</a></td><td>Extents are the half-size; a negative extent is taken as its magnitude.</td></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.IsEmpty.html">IsEmpty</a></td><td>Empty when any axis has Min &gt; Max (or a NaN).</td></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.Expand.html">Expand</a></td><td>Expanding by the empty box is a no-op.</td></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.Center.html">Center</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.Extents.html">Extents</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.Size.html">Size</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3AAABB.Contains.html">Contains</a></td><td>Inclusive: a point on a face is inside.</td></tr>
+</table></div>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

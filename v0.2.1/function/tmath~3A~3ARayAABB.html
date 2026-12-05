@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::RayAABB - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-rayaabb">tmath::RayAABB</h1>
+<p><em>Function</em></p>
+<pre><code>std::optional&lt;float&gt; RayAABB(const Ray&amp; ray, const AABB&amp; box)</code></pre>
+<p>---- Ray vs AABB (slab) ----------------------------------------------------- The slab method (Kay-Kajiya): the overlap of the ray's three per-axis entry/exit intervals.</p>
+<p>An axis the ray is exactly parallel to (a zero Direction component, either sign) is a containment test of the origin on that axis instead of a division - which gives +-inf, or 0 / 0 = NaN for an origin on the slab's boundary, and would leave the answer to how the min/max below happen to order a NaN. Inclusive. Direction need not be unit (t scales with it).</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

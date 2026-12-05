@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::RadicalInverseBase2D - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-radicalinversebase2d">tmath::RadicalInverseBase2D</h1>
+<p><em>Function</em></p>
+<pre><code>constexpr double RadicalInverseBase2D(uint32_t index)</code></pre>
+<p>The base-2 radical inverse (van der Corput): the index's bits mirrored about the binary point, by bit reversal.</p>
+<p>The double form is exact for every index (32 bits fit a double's 53). The float form is the shaders' (and the PBR CPU twin's) expression, (float)reversed * 2^-32: exact for index &lt; 2^24 (at most 24 significant bits), rounded beyond - where it can round up to 1.0f.</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

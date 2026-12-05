@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::RayPlane - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-rayplane">tmath::RayPlane</h1>
+<p><em>Function</em></p>
+<pre><code>std::optional&lt;float&gt; RayPlane(const Ray&amp; ray, const glm::vec3&amp; point, const glm::vec3&amp; normal)
+std::optional&lt;float&gt; RayPlane(const Ray&amp; ray, const Plane&amp; plane)</code></pre>
+<p>---- Ray vs plane ----------------------------------------------------------- The point/normal form: the plane through <code>point</code> with <code>normal</code> (need not be unit; the parallel test is |dot(direction, normal)| &lt; kEpsilon, so unit vectors make it an angle).</p>
+<p>Two-sided. The arithmetic is kept in this exact order, because callers depend on its rounding: t = dot(point - origin, normal) / denom.</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

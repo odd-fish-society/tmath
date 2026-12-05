@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::Hammersley - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-hammersley">tmath::Hammersley</h1>
+<p><em>Function</em></p>
+<pre><code>glm::vec2 Hammersley(uint32_t i, uint32_t n)</code></pre>
+<p>The 2D Hammersley point i of a set of n: (i / n, the base-2 radical inverse of i).</p>
+<p>The PBR twin's and the shaders' form. Precondition: 0 &lt; n &lt;= 2^24 and i &lt; n, which keeps both components in [0, 1) (i and n are exact floats; beyond 2^24, i / n can round up to 1.0f).</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

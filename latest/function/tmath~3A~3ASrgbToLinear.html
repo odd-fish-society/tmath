@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::SrgbToLinear - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-srgbtolinear">tmath::SrgbToLinear</h1>
+<p><em>Function</em></p>
+<pre><code>float SrgbToLinear(float c)
+glm::vec3 SrgbToLinear(const glm::vec3&amp; c)</code></pre>
+<p>---- sRGB &lt;-&gt; linear (IEC 61966-2-1) ------------------------------------ The exact piecewise curve with the standard's constants: the linear toe below the knee (0.04045 encoded, 0.0031308 linear), the 2.4 power above it.</p>
+<p>The two constants are the standard's rounded ones, so the pieces meet within ~2.3e-9 (linear) / ~2.9e-8 (encoded), not exactly (math.colour pins the gap). Defined for every real input: below 0 the toe extends linearly, above 1 the power curve continues.</p>
+<p>SrgbToLinear is the expression BlackbodyColourLinear always used (moved here with it, operation for operation).</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

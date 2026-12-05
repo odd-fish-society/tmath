@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::SrgbToLinearFast - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-srgbtolinearfast">tmath::SrgbToLinearFast</h1>
+<p><em>Function</em></p>
+<pre><code>float SrgbToLinearFast(float c)
+glm::vec3 SrgbToLinearFast(const glm::vec3&amp; c)</code></pre>
+<p>---- sRGB &lt;-&gt; linear, APPROXIMATE ----------------------------------------- Fast forms for bulk work where a few thousandths do not matter (never for a cook or a value that is compared or stored).</p>
+<p>Both keep the exact linear toe below the knee and approximate the power segment; the domain is [0, 1]. The bounds (math.colour checks them over a 2^20-step sweep): SrgbToLinearFast: |error| &lt;= 1.7e-3 (a cubic, Taylor's fit); LinearToSrgbFast: |error| &lt;= 1.6e-3 (three sqrts, the Chilliant fit), which still round-trips every 8-bit value through the exact SrgbToLinear after quantising (not 10-bit: the bound exceeds half a 10-bit step). The fast DECODE has no such guarantee: 45 of the 256 8-bit values miss the round trip through the exact encode. Neither fit meets the toe at the knee (each starts ~1.5e-3 BELOW the toe's value there - the decode by 1.49e-3, the encode by 1.57e-3, a downward jump unclamped), so the fitted segment is clamped below by the toe's knee value: a short flat run just above the knee instead of a downward jump. That keeps both continuous and non-decreasing (measured over every float in [0, 1]: the decode never decreases; the encode only by its sqrt chain's rounding, &lt;= 1.2e-7) inside the same bounds - the clamp's error is the fit's own at the run's end.</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

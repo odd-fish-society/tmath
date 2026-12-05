@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FromViewProjection - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="fromviewprojection">FromViewProjection</h1>
+<p><em>Method</em> of <a href="../type/tmath~3A~3AFrustum.html">tmath::Frustum</a></p>
+<pre><code>Frustum FromViewProjection(const glm::mat4&amp; viewProjection)</code></pre>
+<p>The Gribb-Hartmann extraction from a view-projection (any world -&gt; clip matrix; a projection alone gives the view-space frustum).</p>
+<p>The matrix MUST use the [0, 1] clip-depth convention (Conventions.h: Vulkan's - glm's *_ZO projections): Near is the plane z_clip &gt;= 0. tmath's projections are [0, 1] (Projection.h, GLM_FORCE_DEPTH_ZERO_TO_ONE); given an explicit [-1, 1] matrix (glm's *_NO forms), the extracted Near plane sits where z_ndc = 0 (about twice the camera's near distance), not at the configured near.</p>
+<p>Left/Right/Bottom/Top are clip-space -x/+x/-y/+y. The planes are normalised; a degenerate matrix gives degenerate planes (Plane::FromCoefficients).</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

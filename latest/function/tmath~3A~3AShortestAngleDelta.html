@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::ShortestAngleDelta - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-shortestangledelta">tmath::ShortestAngleDelta</h1>
+<p><em>Function</em></p>
+<pre><code>template &lt;std::floating_point T&gt; T ShortestAngleDelta(T from, T to)</code></pre>
+<p>The signed shortest rotation from <code>from</code> to <code>to</code>, in (-pi, pi]: ShortestAngleDelta(from, to) added to <code>from</code> reaches <code>to</code> (modulo a full turn) by the short way round, across the +-pi seam included.</p>
+<p>A half-turn apart is +pi (NormalizeAngle's convention).</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

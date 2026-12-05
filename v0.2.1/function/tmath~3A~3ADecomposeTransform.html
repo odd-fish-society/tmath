@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::DecomposeTransform - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-decomposetransform">tmath::DecomposeTransform</h1>
+<p><em>Function</em></p>
+<pre><code>void DecomposeTransform(const glm::mat4&amp; m, glm::vec3&amp; position, glm::vec3&amp; eulerDegrees, glm::vec3&amp; scale)</code></pre>
+<p>The inverse of ComposeTransform for an affine T * R * S matrix.</p>
+<p>The scale is the column lengths, so it is never negative: a matrix built with an even number of negative scale axes decomposes to positive scales and a rotation that absorbs the pair (it recomposes to the same matrix), but one with an odd number (a reflection, determinant &lt; 0) is not representable here - the &quot;rotation&quot; left after the scale is improper, and the result does not recompose to the input. A zero scale axis leaves that rotation column as the identity's, so unless the rotation is the identity the Euler angles do not match the other two columns (kept as moved: behaviour-identical). TRS::FromMatrix handles the reflection and the zero-axis cases.</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

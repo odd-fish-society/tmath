@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::Frustum - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-frustum">tmath::Frustum</h1>
+<p><em>Type</em></p>
+<p>A default-constructed Frustum is meaningless (six copies of Plane's default, i.e. the half-space y &gt;= 0) until FromViewProjection fills it.</p>
+<h2 id="members">Members</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Type</th><th>Description</th></tr>
+<tr><td><a href="../member/tmath~3A~3AFrustum.Planes.html">Planes</a></td><td><code>std::array&lt;Plane, 6&gt;</code></td><td></td></tr>
+</table></div>
+<h2 id="functions">Functions</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../method/tmath~3A~3AFrustum.Get.html">Get</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3AFrustum.FromViewProjection.html">FromViewProjection</a></td><td>The Gribb-Hartmann extraction from a view-projection (any world -&gt; clip matrix; a projection alone gives the view-space frustum).</td></tr>
+<tr><td><a href="../method/tmath~3A~3AFrustum.Contains.html">Contains</a></td><td>Inclusive: a point on a plane is inside.</td></tr>
+</table></div>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

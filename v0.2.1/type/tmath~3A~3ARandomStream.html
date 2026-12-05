@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::RandomStream - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-randomstream">tmath::RandomStream</h1>
+<p><em>Type</em></p>
+<p><em>No description yet.</em></p>
+<h2 id="functions">Functions</h2>
+<div class="table-wrap"><table>
+<tr><th>Name</th><th>Description</th></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.RandomStream.html">RandomStream</a></td><td>Seed 0 - a default-constructed stream is deterministic too.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.Seed.html">Seed</a></td><td>Restarts the stream: the same seed replays the same sequence.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.GetSeed.html">GetSeed</a></td><td>The seed the stream was last (re)started from.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.GetState.html">GetState</a></td><td>The raw generator state (save/restore for a replay or a rollback; SetState keeps GetSeed() unchanged).</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.SetState.html">SetState</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.UInt64.html">UInt64</a></td><td>---- Integers --------------------------------------------------------- The full 64-bit output.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.UInt32.html">UInt32</a></td><td>The high 32 bits of one UInt64 draw (the better bits).</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.UInt32Below.html">UInt32Below</a></td><td>[0, bound), unbiased (Lemire's multiply-and-reject).</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.UInt64Below.html">UInt64Below</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.IntInRange.html">IntInRange</a></td><td>[min, max], BOTH ends inclusive; min &gt; max swaps them.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.Bool.html">Bool</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.Float.html">Float</a></td><td>---- Reals -------------------------------------------------------------- [0, 1): the top 24 (float) / 53 (double) bits scaled by 2^-24 / 2^-53, so every value is exactly representable and 1 never occurs.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.Double.html">Double</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.FloatInRange.html">FloatInRange</a></td><td>[min, max): max is never returned (a rounding that would reach it steps back to the next value below); min == max returns min; min &gt; max swaps them.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.DoubleInRange.html">DoubleInRange</a></td><td></td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.UnitVector.html">UnitVector</a></td><td>---- Geometry (rejection sampling: +, *, sqrt only) -------------------- Uniform on the unit sphere's surface (length 1 within float rounding).</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.PointInUnitSphere.html">PointInUnitSphere</a></td><td>Uniform inside the unit ball: length &lt; 1.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.PointInUnitDisc.html">PointInUnitDisc</a></td><td>Uniform inside the unit disc (the XY plane): length &lt; 1.</td></tr>
+<tr><td><a href="../method/tmath~3A~3ARandomStream.EntropySeed.html">EntropySeed</a></td><td>---- Seeding -------------------------------------------------------------- A seed from the OS entropy source (std::random_device - getrandom on libstdc++).</td></tr>
+</table></div>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>

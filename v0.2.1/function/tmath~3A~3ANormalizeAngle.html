@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tmath::NormalizeAngle - tmath</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">tmath docs</a>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search the docs" autocomplete="off" aria-label="Search the docs">
+    <ol id="results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="side" aria-label="Contents">
+    <h2>Guide</h2>
+    <a href="../manual/overview.html">Overview</a>
+    <h2>Reference</h2>
+    <a href="../index/types.html">Types</a>
+    <a href="../index/functions.html">Functions</a>
+
+  </nav>
+  <main class="page">
+<article>
+<h1 id="tmath-normalizeangle">tmath::NormalizeAngle</h1>
+<p><em>Function</em></p>
+<pre><code>template &lt;std::floating_point T&gt; T NormalizeAngle(T radians)</code></pre>
+<p>The angle wrapped into (-pi, pi]: +pi stays +pi, -pi becomes +pi (the one representative of the half-turn; atan2's upper end).</p>
+<p>&quot;pi&quot; is kPi / kPiD, the nearest float/double to the real pi. Exact: std::fmod is, and the one +-2pi correction after it subtracts values within a factor of two of each other (Sterbenz), so NormalizeAngle(kTwoPi) is exactly 0 and NormalizeAngle(-kPi) exactly kPi. A zero result is always +0 (fmod keeps the dividend's sign, so a negative whole turn would give -0; the final + 0 folds it). A non-finite angle gives NaN.</p>
+</article>
+    <footer class="foot">tmath documentation · 196 entries</footer>
+  </main>
+</div>
+<script>window.DOC_ROOT = "../";</script>
+<script src="../search.js"></script>
+</body>
+</html>
